@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Leng & Associates Law Office</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header { background: var(--color-topbar); color: #fff; padding: 60px 0; text-align: center; }
+        .page-header h1 { color: #fff; font-size: 42px; margin-bottom: 10px; }
+        .contact-content { padding: 80px 0; }
+        .contact-grid-main { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .contact-details h2 { margin-bottom: 30px; font-size: 32px; }
+        .contact-method { display: flex; gap: 20px; margin-bottom: 35px; }
+        .contact-method .icon { color: var(--color-primary); font-size: 24px; width: 30px; }
+        .contact-method h4 { font-size: 18px; margin-bottom: 5px; }
+        .contact-method p { color: var(--color-text-muted); font-size: 15px; }
+        .contact-form-box { background: #fdfcf8; border: 1px solid #eee; padding: 50px; }
+        .contact-form-box h2 { margin-bottom: 30px; font-size: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid #ddd; font-family: inherit; }
+        textarea.form-control { height: 150px; }
+        .btn-submit { background: var(--color-primary); color: #fff; border: none; padding: 15px 40px; font-weight: 600; cursor: pointer; text-transform: uppercase; }
+        .btn-submit:hover { background: var(--color-primary-dark); }
+        .map-section { height: 450px; width: 100%; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span>📍 #13, Street 294, Sangkat Tole Bassac, Phnom Penh</span>
+                <span>✉️ sunsafari_leng@yahoo.com</span>
+            </div>
+            <div class="top-bar-social">
+                <a href="#">FB</a>
+                <a href="#">X</a>
+                <a href="#">IN</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">
+                    Leng & Associates
+                    <span>Law Office Cambodia</span>
+                </div>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="practice-areas.html">Practice Area</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-action">
+                <div class="header-phone">
+                    Call Us
+                    <span>+855 (0) 12 92 79 60</span>
+                </div>
+            </div>
+
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-drawer">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="practice-areas.html">Practice Area</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Reach out to our professional legal team for a consultation.</p>
+        </div>
+    </div>
+
+    <!-- Contact Content -->
+    <div class="container contact-content">
+        <div class="contact-grid-main">
+            <div class="contact-details">
+                <h2>Get In Touch</h2>
+                <p style="margin-bottom: 40px; color: var(--color-text-muted);">We are committed to providing outstanding legal services through our cross-practice teams and local expertise.</p>
+
+                <div class="contact-method">
+                    <div class="icon">📍</div>
+                    <div>
+                        <h4>Our Office</h4>
+                        <p>#13, Street 294, Sangkat Tole Bassac, Khan Chamkarmorn, Phnom Penh, Kingdom of Cambodia</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="icon">📞</div>
+                    <div>
+                        <h4>Phone Numbers</h4>
+                        <p>Main: +855 (0) 12 92 79 60</p>
+                        <p>Mr. Phang Vichet: +855 (0) 12 73 44 75</p>
+                        <p>Mr. Pann Veasna: +855 (0) 16 678 227</p>
+                        <p>Ms. San Sokla: +855 (0) 16 56 91 41</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="icon">📧</div>
+                    <div>
+                        <h4>Email Addresses</h4>
+                        <p>sunsafari_leng@yahoo.com</p>
+                        <p>phangvichet@gmail.com</p>
+                        <p>veasna@mekongnotary.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h2>Send a Message</h2>
+                <form action="#">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" class="form-control" required placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" class="form-control" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Practice Area</label>
+                        <select class="form-control">
+                            <option>Corporate & Investment</option>
+                            <option>Banking & Finance</option>
+                            <option>Real Estate & Construction</option>
+                            <option>Intellectual Property</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea class="form-control" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-section">
+        <iframe src="https://www.google.com/maps?q=%2313%2C%20Street%20294%2C%20Sangkat%20Tole%20Bassac%2C%20Khan%20Chamkarmorn%2C%20Phnom%20Penh%2C%20Cambodia&output=embed" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Leng & Associates</h4>
+                    <p>Leading independent full-service law office in Cambodia. Committed to quality legal services and professionalism.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="practice-areas.html">Practice Areas</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Practice Areas</h4>
+                    <ul>
+                        <li><a href="practice-areas.html">Corporate & Investment</a></li>
+                        <li><a href="practice-areas.html">Banking & Finance</a></li>
+                        <li><a href="practice-areas.html">Real Estate & Construction</a></li>
+                        <li><a href="practice-areas.html">Litigation & Dispute</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p>#13, Street 294, Sangkat Tole Bassac, Khan Chamkarmorn, Phnom Penh</p>
+                    <p>Tel: +855 (0) 12 92 79 60</p>
+                    <p>Email: sunsafari_leng@yahoo.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Leng & Associates Law Office. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

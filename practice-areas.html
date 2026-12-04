@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Areas | Leng & Associates Law Office</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header { background: var(--color-topbar); color: #fff; padding: 60px 0; text-align: center; }
+        .page-header h1 { color: #fff; font-size: 42px; margin-bottom: 10px; }
+        .practice-grid-full { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; padding: 80px 0; }
+        .practice-item { background: #fff; border: 1px solid #eee; padding: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); transition: 0.3s; }
+        .practice-item:hover { border-color: var(--color-primary); transform: translateY(-5px); }
+        .practice-item h3 { margin-bottom: 15px; font-size: 22px; }
+        .practice-item p { color: var(--color-text-muted); font-size: 15px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span>📍 #13, Street 294, Sangkat Tole Bassac, Phnom Penh</span>
+                <span>✉️ sunsafari_leng@yahoo.com</span>
+            </div>
+            <div class="top-bar-social">
+                <a href="#">FB</a>
+                <a href="#">X</a>
+                <a href="#">IN</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">
+                    Leng & Associates
+                    <span>Law Office Cambodia</span>
+                </div>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="practice-areas.html" class="active">Practice Area</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-action">
+                <div class="header-phone">
+                    Call Us
+                    <span>+855 (0) 12 92 79 60</span>
+                </div>
+            </div>
+
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-drawer">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="practice-areas.html" class="active">Practice Area</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Practice Areas</h1>
+            <p>Comprehensive legal expertise dedicated to domestic and international clients.</p>
+        </div>
+    </div>
+
+    <!-- Practice Grid -->
+    <div class="container">
+        <div class="practice-grid-full">
+            <div class="practice-item">
+                <h3>Corporate, Trade & Investment</h3>
+                <p>Contracts, Articles of Incorporation, Investment Projects, Corporate Licensing, Company Registration, Mergers & Acquisitions, Corporate Restructuring, Due Diligence, Trust service (land holding).</p>
+            </div>
+            <div class="practice-item">
+                <h3>Banking & Finance</h3>
+                <p>Loan & Security documentation, Financing & Loan restructuring, Cross-border financing, and specialized banking advisory services.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Intellectual Property</h3>
+                <p>Trademark search & registration, Industrial design search & registration, Patent search & registration, and IP legal consultation.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Real Estate & Construction</h3>
+                <p>Due Diligence on Titling, Sale & Purchase Agreements, Lease Agreements, Construction Permits, Property Management Agreements, and Infrastructure Development.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Labor & Employment</h3>
+                <p>Ministry of Labor declarations, Work permits for employees, Foreign employee quotas, Employment contracts, and regulatory compliance.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Mines, Oil & Gas</h3>
+                <p>Legal & regulatory compliance for mineral operations, oil exploration, and energy extraction projects in Cambodia.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Litigation & Dispute Resolution</h3>
+                <p>Professional legal representation in Civil, Commercial, and Criminal cases, arbitration, dispute resolution, and formal negotiation.</p>
+            </div>
+            <div class="practice-item">
+                <h3>Legal Translation</h3>
+                <p>Accurate certified translation of legal documents across Khmer, English, and French languages.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Leng & Associates</h4>
+                    <p>Leading independent full-service law office in Cambodia. Committed to quality legal services and professionalism.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="practice-areas.html">Practice Areas</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Practice Areas</h4>
+                    <ul>
+                        <li><a href="practice-areas.html">Corporate & Investment</a></li>
+                        <li><a href="practice-areas.html">Banking & Finance</a></li>
+                        <li><a href="practice-areas.html">Real Estate & Construction</a></li>
+                        <li><a href="practice-areas.html">Litigation & Dispute</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p>#13, Street 294, Sangkat Tole Bassac, Khan Chamkarmorn, Phnom Penh</p>
+                    <p>Tel: +855 (0) 12 92 79 60</p>
+                    <p>Email: sunsafari_leng@yahoo.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Leng & Associates Law Office. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

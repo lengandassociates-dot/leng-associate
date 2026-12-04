@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leng & Associates Law Office</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span data-i18n="office_location">📍 #13, Street 294, Sangkat Tole Bassac, Phnom Penh</span>
+                <span data-i18n="email_address">✉️ sunsafari_leng@yahoo.com</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                    <button class="lang-btn" data-lang="km">🇰🇭 ខ្មែរ</button>
+                </div>
+                <div class="top-bar-social">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Twitter">X</a>
+                    <a href="#" aria-label="LinkedIn">IN</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">
+                    Leng & Associates
+                    <span data-i18n="logo_subtitle">Law Office Cambodia</span>
+                </div>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="menu">
+                    <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Area</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-action">
+                <div class="header-phone">
+                    <span data-i18n="call_us">Call Us</span>
+                    <span>+855 (0) 12 92 79 60</span>
+                </div>
+            </div>
+
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-drawer">
+        <div style="margin-bottom: 15px;">
+            <div class="lang-switcher" style="background: #f0f0f0; border-color: #ddd;">
+                <button class="lang-btn active" data-lang="en" style="color: #333;">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="km" style="color: #333;">🇰🇭 ខ្មែរ</button>
+            </div>
+        </div>
+        <ul>
+            <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+            <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Area</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <div class="drawer-actions">
+            <div style="text-align: center; font-size: 14px; font-weight: 600;">
+                <span data-i18n="call_us">Call Us</span>: <span style="color: var(--color-primary);">+855 (0) 12 92 79 60</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">Special Approach Dedicated Attorney</h1>
+                <p data-i18n="hero_desc">Clear advice on corporate, banking, real estate, litigation, and finance law, from the first call to the final word.</p>
+                <a href="practice-areas.html" class="btn-hero" data-i18n="hero_btn">
+                    Our Practice Area
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Feature Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ms. Leng Sunsafari">
+                </div>
+                <div class="feature-content">
+                    <h2 data-i18n="why_title">Why You Need an Experienced Lawyer on Your Side</h2>
+                    <blockquote data-i18n="why_quote">"Our lawyers are committed to one thing: the best possible result for every client we represent with absolute professionalism."</blockquote>
+                    <p data-i18n="why_desc">Leng & Associates is a leading, independent and full-service law office registered with the Bar Association of the Kingdom of Cambodia. We integrate a multi-disciplinary team with international expertise.</p>
+                    <a href="about.html" class="btn-hero" style="margin-top: 20px;" data-i18n="why_btn">Learn More About Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Leng & Associates</h4>
+                    <p data-i18n="footer_about_desc">Leading independent full-service law office in Cambodia. Committed to quality legal services and professionalism.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                        <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Areas</a></li>
+                        <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_practice_areas">Practice Areas</h4>
+                    <ul>
+                        <li><a href="practice-areas.html" data-i18n="pa_corporate_title">Corporate & Investment</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_banking_title">Banking & Finance</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_realestate_title">Real Estate & Construction</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_litigation_title">Litigation & Dispute</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p data-i18n="contact_office_desc">#13, Street 294, Sangkat Tole Bassac, Khan Chamkarmorn, Phnom Penh</p>
+                    <p>Tel: +855 (0) 12 92 79 60</p>
+                    <p>Email: sunsafari_leng@yahoo.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">&copy; 2026 Leng & Associates Law Office. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>
