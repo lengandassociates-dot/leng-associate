@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Leng & Associates Law Office</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .thank-you-section {
+            padding: 90px 0;
+            background: #fafaf8;
+        }
+        
+        .thank-you-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        /* Success Icon Animation */
+        .success-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: #e6f4ea;
+            color: #137333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 25px;
+            box-shadow: 0 0 0 10px rgba(19, 115, 51, 0.08);
+        }
+
+        .thank-you-card h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: var(--color-topbar, #1a1a1a);
+        }
+
+        .thank-you-card p.subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted, #555);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* Step Progression UI */
+        .next-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: left;
+            margin: 35px 0 45px;
+            padding-top: 35px;
+            border-top: 1px dashed #e0e0e0;
+        }
+
+        .step-box {
+            background: #fdfcf8;
+            border: 1px solid #f0ede4;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--color-primary, #b89758);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-box h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: #222;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Direct Contact Box for Urgent Legal Help */
+        .urgent-help-banner {
+            background: #f7f9fc;
+            border-left: 4px solid var(--color-primary, #b89758);
+            padding: 20px 25px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .urgent-text h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .urgent-text p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .btn-call-now {
+            background: var(--color-primary, #b89758);
+            color: #ffffff;
+            padding: 10px 22px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-call-now:hover {
+            background: var(--color-primary-dark, #96783d);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            border: 1px solid #ccc;
+            color: #333;
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .next-steps-grid { grid-template-columns: 1fr; }
+            .thank-you-card { padding: 40px 25px; }
+            .urgent-help-banner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span data-i18n="office_location">📍 #13, Street 294, Sangkat Tole Bassac, Phnom Penh</span>
+                <span data-i18n="email_address">✉️ sunsafari_leng@yahoo.com</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                    <button class="lang-btn" data-lang="km">🇰🇭 ខ្មែរ</button>
+                </div>
+                <div class="top-bar-social">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Twitter">X</a>
+                    <a href="#" aria-label="LinkedIn">IN</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">
+                    Leng & Associates
+                    <span data-i18n="logo_subtitle">Law Office Cambodia</span>
+                </div>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="menu">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Area</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-action">
+                <div class="header-phone">
+                    <span data-i18n="call_us">Call Us</span>
+                    <span>+855 (0) 12 92 79 60</span>
+                </div>
+            </div>
+
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-drawer">
+        <div style="margin-bottom: 15px;">
+            <div class="lang-switcher" style="background: #f0f0f0; border-color: #ddd;">
+                <button class="lang-btn active" data-lang="en" style="color: #333;">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="km" style="color: #333;">🇰🇭 ខ្មែរ</button>
+            </div>
+        </div>
+        <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Area</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <div class="drawer-actions">
+            <div style="text-align: center; font-size: 14px; font-weight: 600;">
+                <span data-i18n="call_us">Call Us</span>: <span style="color: var(--color-primary);">+855 (0) 12 92 79 60</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Main Section -->
+    <section class="thank-you-section">
+        <div class="container">
+            <div class="thank-you-card">
+                <div class="success-icon-wrapper">✓</div>
+                
+                <h1 data-i18n="ty_title">Thank You for Reaching Out</h1>
+                <p class="subtitle" data-i18n="ty_subtitle">We have successfully received your inquiry. A designated legal representative from Leng & Associates will review your message and get in touch promptly.</p>
+
+                <!-- Process Steps -->
+                <div class="next-steps-grid">
+                    <div class="step-box">
+                        <span class="step-number">1</span>
+                        <h4 data-i18n="ty_step1_title">Document Review</h4>
+                        <p data-i18n="ty_step1_desc">Our team evaluates your request to assign the appropriate specialist lawyer.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number">2</span>
+                        <h4 data-i18n="ty_step2_title">Direct Follow-up</h4>
+                        <p data-i18n="ty_step2_desc">We will contact you via email or phone within 24 business hours.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number">3</span>
+                        <h4 data-i18n="ty_step3_title">Initial Consultation</h4>
+                        <p data-i18n="ty_step3_desc">We discuss legal strategies tailored specifically to your needs.</p>
+                    </div>
+                </div>
+
+                <!-- Urgent Callout -->
+                <div class="urgent-help-banner">
+                    <div class="urgent-text">
+                        <h4 data-i18n="ty_urgent_title">Is your legal matter urgent?</h4>
+                        <p data-i18n="ty_urgent_desc">If you require immediate representation or consultation, call our direct line now.</p>
+                    </div>
+                    <a href="tel:+85512927960" class="btn-call-now" data-i18n="ty_call_btn">📞 Call +855 (0)12 92 79 60</a>
+                </div>
+
+                <!-- Action Navigation -->
+                <div class="action-buttons">
+                    <a href="index.html" class="btn-call-now" data-i18n="ty_back_home">Return to Home</a>
+                    <a href="practice-areas.html" class="btn-outline" data-i18n="ty_explore_pa">Explore Practice Areas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Leng & Associates</h4>
+                    <p data-i18n="footer_about_desc">Leading independent full-service law office in Cambodia. Committed to quality legal services and professionalism.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                        <li><a href="practice-areas.html" data-i18n="nav_practice">Practice Areas</a></li>
+                        <li><a href="team.html" data-i18n="nav_team">Our Team</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_practice_areas">Practice Areas</h4>
+                    <ul>
+                        <li><a href="practice-areas.html" data-i18n="pa_corporate_title">Corporate & Investment</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_banking_title">Banking & Finance</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_realestate_title">Real Estate & Construction</a></li>
+                        <li><a href="practice-areas.html" data-i18n="pa_litigation_title">Litigation & Dispute</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p data-i18n="contact_office_desc">#13, Street 294, Sangkat Tole Bassac, Khan Chamkarmorn, Phnom Penh</p>
+                    <p>Tel: +855 (0) 12 92 79 60</p>
+                    <p>Email: lengandassociates@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">&copy; 2026 Leng & Associates Law Office. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>
