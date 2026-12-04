@@ -29,9 +29,8 @@
         .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
         .map-section { height: 450px; width: 100%; border-top: 1px solid #eee; }
         
-        /* Submission Status Messages */
+        /* Error Message Container */
         .form-status { margin-top: 15px; padding: 12px 15px; font-weight: 500; display: none; }
-        .form-status.success { background: #e6f4ea; color: #137333; border: 1px solid #ceead6; }
         .form-status.error { background: #fce8e6; color: #c5221f; border: 1px solid #fad2cf; }
     </style>
 </head>
@@ -169,13 +168,13 @@
                 <h2 data-i18n="form_title">Send a Message</h2>
                 
                 <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                    <!-- Web3Forms Access Key (Replace YOUR_ACCESS_KEY_HERE with your key from Web3Forms) -->
+                    <!-- Web3Forms Access Key (Replace YOUR_ACCESS_KEY_HERE with your key from web3forms.com) -->
                     <input type="hidden" name="access_key" value="0060136b-b90e-4447-8545-ae385600a617">
                     
-                    <!-- Subject line that appears in sunsafari_leng@yahoo.com  -->
+                    <!-- Subject line for email inbox -->
                     <input type="hidden" name="subject" value="New Website Legal Inquiry - Leng & Associates">
                     
-                    <!-- Anti-Spam Honeypot Field (Hidden from real users) -->
+                    <!-- Anti-Spam Honeypot Field -->
                     <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
                     <div class="form-group">
@@ -203,7 +202,7 @@
 
                     <button type="submit" id="submitBtn" class="btn-submit" data-i18n="form_btn_submit">Submit Message</button>
                     
-                    <!-- Dynamic Feedback Message Container -->
+                    <!-- Status message container for errors -->
                     <div id="formStatus" class="form-status"></div>
                 </form>
             </div>
@@ -258,7 +257,7 @@
     <script src="js/main.js"></script>
     <script src="js/i18n.js"></script>
     
-    <!-- AJAX Form Handling Script -->
+    <!-- AJAX Submission & Immediate Thank-You Redirect -->
     <script>
         const form = document.getElementById('contactForm');
         const submitBtn = document.getElementById('submitBtn');
@@ -267,7 +266,7 @@
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Visual feedback during sending
+            // UI feedback while sending
             submitBtn.disabled = true;
             submitBtn.innerText = 'Sending...';
             formStatus.style.display = 'none';
@@ -287,15 +286,8 @@
             .then(async (response) => {
                 let res = await response.json();
                 if (response.status === 200) {
-                    const currentLang = localStorage.getItem('site_lang') || 'en';
-                    const successText = currentLang === 'km' 
-                        ? 'សាររបស់អ្នកត្រូវបានផ្ញើរួចរាល់! យើងខ្ញុំនឹងទាក់ទងទៅអ្នកវិញក្នុងពេលឆាប់ៗ។' 
-                        : 'Thank you! Your message has been sent successfully.';
-                    
-                    formStatus.className = 'form-status success';
-                    formStatus.innerText = successText;
-                    formStatus.style.display = 'block';
-                    form.reset();
+                    // Redirect directly to thank-you.html upon successful submission
+                    window.location.href = 'thank-you.html';
                 } else {
                     throw new Error(res.message || 'Something went wrong.');
                 }
@@ -309,11 +301,10 @@
                 formStatus.className = 'form-status error';
                 formStatus.innerText = errorText;
                 formStatus.style.display = 'block';
-            })
-            .then(() => {
+                
+                // Restore button state on error
                 submitBtn.disabled = false;
-                const currentLang = localStorage.getItem('site_lang') || 'en';
-                submitBtn.innerText = (translations[currentLang] && translations[currentLang]['form_btn_submit']) 
+                submitBtn.innerText = (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang]['form_btn_submit']) 
                     ? translations[currentLang]['form_btn_submit'] 
                     : 'Submit Message';
             });
