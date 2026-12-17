@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<!-- File: safari.html | LENG Sunsafari - Digital Business Card & Design Studio -->
+<html lang="en" data-theme="plum" data-lang="bi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LENG Sunsafari | Attorney-at-Law | LENG &amp; ASSOCIATES</title>
+  <meta name="description" content="Digital business card for LENG Sunsafari, Attorney-at-Law | Partner at LENG & ASSOCIATES (ការិយាល័យមេធាវី ឡេង និងសហការី), Phnom Penh, Cambodia." />
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Inter, Kantumruy Pro, Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME DEFINITIONS
+       ========================================================================== */
+    :root {
+      --font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-khmer: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+
+      --radius-card: 22px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Theme 1: Heritage Plum (Default - Deep Burgundy/Plum & Muted Gold/Rose) */
+    [data-theme="plum"] {
+      --bg-page: #EFECEF;
+      --bg-pattern: radial-gradient(rgba(74, 29, 56, 0.055) 1px, transparent 0);
+      --card-surface: #FCFBFB;
+      --card-elevated: #FFFFFF;
+      --card-border: rgba(74, 29, 56, 0.15);
+      --card-shadow: 0 24px 60px -15px rgba(52, 20, 40, 0.22), 0 4px 14px rgba(52, 20, 40, 0.08);
+      --accent-primary: #4A1D38;
+      --accent-primary-hover: #63284B;
+      --accent-secondary: #C8B4C0;
+      --accent-gold: #B08D57;
+      --accent-soft: rgba(74, 29, 56, 0.07);
+      --text-main: #241C21;
+      --text-muted: #655760;
+      --text-on-accent: #FFFFFF;
+      --text-on-ribbon-right: #4A1D38;
+      --badge-bg: #F6F0F3;
+      --badge-border: rgba(74, 29, 56, 0.2);
+      --divider: rgba(74, 29, 56, 0.12);
+      --studio-bg: rgba(255, 255, 255, 0.94);
+      --studio-border: rgba(74, 29, 56, 0.14);
+      --grain-opacity: 0.032;
+    }
+
+    /* Theme 2: Sovereign Navy & Gold */
+    [data-theme="navy"] {
+      --bg-page: #E9ECEF;
+      --bg-pattern: radial-gradient(rgba(15, 32, 56, 0.055) 1px, transparent 0);
+      --card-surface: #F9F8F4;
+      --card-elevated: #FFFFFF;
+      --card-border: rgba(197, 160, 89, 0.44);
+      --card-shadow: 0 24px 60px -15px rgba(15, 32, 56, 0.24), 0 4px 14px rgba(15, 32, 56, 0.08);
+      --accent-primary: #0F2038;
+      --accent-primary-hover: #183257;
+      --accent-secondary: #C5A059;
+      --accent-gold: #C5A059;
+      --accent-soft: rgba(197, 160, 89, 0.13);
+      --text-main: #182230;
+      --text-muted: #4F5F72;
+      --text-on-accent: #F9F8F4;
+      --text-on-ribbon-right: #0F2038;
+      --badge-bg: #F3EFE4;
+      --badge-border: rgba(197, 160, 89, 0.5);
+      --divider: rgba(15, 32, 56, 0.12);
+      --studio-bg: rgba(255, 255, 255, 0.94);
+      --studio-border: rgba(15, 32, 56, 0.14);
+      --grain-opacity: 0.028;
+    }
+
+    /* Theme 3: Modern Obsidian */
+    [data-theme="obsidian"] {
+      --bg-page: #0B0B0D;
+      --bg-pattern: radial-gradient(rgba(212, 194, 165, 0.045) 1px, transparent 0);
+      --card-surface: #141416;
+      --card-elevated: #1C1C20;
+      --card-border: rgba(212, 194, 165, 0.24);
+      --card-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      --accent-primary: #D4C2A5;
+      --accent-primary-hover: #E5D7BF;
+      --accent-secondary: #26262C;
+      --accent-gold: #D4C2A5;
+      --accent-soft: rgba(212, 194, 165, 0.1);
+      --text-main: #F3F2EE;
+      --text-muted: #A4A19B;
+      --text-on-accent: #141416;
+      --text-on-ribbon-right: #EAE6DF;
+      --badge-bg: rgba(212, 194, 165, 0.07);
+      --badge-border: rgba(212, 194, 165, 0.28);
+      --divider: rgba(255, 255, 255, 0.09);
+      --studio-bg: rgba(20, 20, 22, 0.94);
+      --studio-border: rgba(255, 255, 255, 0.12);
+      --grain-opacity: 0.024;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .kh {
+      font-family: var(--font-khmer);
+      line-height: 1.55;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Language visibility controls */
+    [data-lang="en"] .lang-kh-only { display: none !important; }
+    [data-lang="kh"] .lang-en-only { display: none !important; }
+    [data-lang="en"] .lang-bi-sub { display: none !important; }
+
+    /* ==========================================================================
+       3. STUDIO TOOLBAR (Compact, Sticky, Toggleable)
+       ========================================================================== */
+    .studio-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      width: calc(100% - 24px);
+      max-width: 1040px;
+      margin: 12px auto 18px;
+      padding: 8px 12px;
+      background: var(--studio-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--studio-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .studio-bar.hidden {
+      display: none !important;
+    }
+
+    .studio-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .studio-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .studio-file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--card-border);
+    }
+
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .studio-pill:hover {
+      background: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .studio-pill.active {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    .studio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--studio-border);
+      background: var(--card-elevated);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .studio-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .studio-btn.primary {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      border-color: var(--accent-primary);
+    }
+
+    .studio-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--divider);
+      margin: 0 2px;
+    }
+
+    /* Floating Restore Pill when Studio Bar is Hidden */
+    .restore-pill {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--studio-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .restore-pill:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    body.clean-view .restore-pill {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
+       4. MAIN STAGE & SUBTLE PAPER GRAIN
+       ========================================================================== */
+    .stage {
+      width: 100%;
+      max-width: 1040px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .paper-grain {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       5. VIEW 1: MOBILE DIGITAL CARD
+       ========================================================================== */
+    .digital-card-wrapper {
+      width: 100%;
+      max-width: 448px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeUp 0.42s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .digital-card {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Sovereign Navy inner hairline frame */
+    [data-theme="navy"] .digital-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.34);
+      border-radius: 15px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Signature Diagonal Ribbon Header */
+    .hero-ribbon {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      min-height: 44px;
+      background: var(--accent-secondary);
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .hero-ribbon-left {
+      position: relative;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      padding: 10px 26px 10px 20px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .hero-ribbon-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 18px 10px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-on-ribbon-right);
+      letter-spacing: 0.02em;
+    }
+
+    /* Hero Identity */
+    .card-hero {
+      position: relative;
+      z-index: 3;
+      padding: 26px 24px 18px;
+      text-align: center;
+    }
+
+    .emblem-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      border: 3px solid var(--card-elevated);
+      outline: 1px solid var(--accent-gold);
+    }
+
+    .person-name {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .person-title {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .person-title-kh {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Inline SVG Brand Divider (— ▲ —) */
+    .firm-emblem {
+      margin: 18px auto 4px;
+      max-width: 288px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .firm-emblem svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .firm-kh-sub {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Quick Action Bar (5 actions: Call, Email, Website, Map, QR) */
+    .quick-actions {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      padding: 4px 18px 18px;
+    }
+
+    .qa-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--card-border);
+      transition: all 0.2s ease;
+    }
+
+    .qa-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+    }
+
+    .qa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .qa-btn:hover .qa-icon {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    .qa-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Primary CTA Row */
+    .cta-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+      padding: 0 18px 20px;
+    }
+
+    .btn-primary-cta {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-cta:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon-cta {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--card-border);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon-cta:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    /* Contact Rows */
+    .section-block {
+      position: relative;
+      z-index: 3;
+      padding: 0 18px 18px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-list {
+      background: var(--card-elevated);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--divider);
+      transition: background 0.18s ease;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+      display: block;
+    }
+
+    .contact-value-kh {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--card-surface);
+      color: var(--accent-primary);
+    }
+
+    .map-link-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      border-top: 1px solid var(--divider);
+      transition: background 0.2s ease;
+    }
+
+    .map-link-bar:hover {
+      opacity: 0.9;
+    }
+
+    /* BAKC Credentials Accordion */
+    .bakc-card {
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+
+    .bakc-header {
+      width: 100%;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .bakc-shield {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bakc-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bakc-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bakc-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .bakc-chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .bakc-card.open .bakc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .bakc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .bakc-card.open .bakc-body {
+      max-height: 620px;
+    }
+
+    .bakc-grid {
+      padding: 4px 14px 14px;
+      border-top: 1px solid var(--divider);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+    }
+
+    .bakc-item {
+      padding-top: 8px;
+    }
+
+    .bakc-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .bakc-key {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .bakc-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-bottom-bar {
+      height: 10px;
+      background: var(--accent-primary);
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       6. VIEW 2: CLASSIC 3D FLIP CARD (3.5 : 2 Ratio)
+       ========================================================================== */
+    .flip-view-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      max-width: 680px;
+      margin: 12px auto 0;
+      animation: fadeUp 0.42s ease;
+    }
+
+    .flip-scene {
+      width: 100%;
+      aspect-ratio: 3.5 / 2;
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+
+    .classic-ribbon {
+      display: flex;
+      height: 44px;
+      margin-top: 22px;
+      background: var(--accent-secondary);
+      position: relative;
+      z-index: 2;
+    }
+
+    .classic-ribbon-left {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      padding: 0 36px 0 28px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+    }
+
+    .classic-ribbon-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 28px 0 10px;
+      font-size: clamp(11px, 1.9vw, 15.5px);
+      font-weight: 700;
+      color: var(--text-on-ribbon-right);
+    }
+
+    .classic-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .classic-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.7vw, 16px);
+    }
+
+    .classic-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(10.5px, 1.7vw, 14.5px);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .classic-contact-item svg {
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .classic-back-content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .classic-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .classic-qr-caption {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #444;
+      text-align: center;
+    }
+
+    .flip-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 560px) {
+      .flip-scene {
+        aspect-ratio: 3.2 / 2.25;
+      }
+      .classic-ribbon {
+        height: 34px;
+        margin-top: 14px;
+      }
+      .classic-ribbon-left {
+        padding: 0 22px 0 14px;
+      }
+      .classic-body {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .classic-back-content {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+      .classic-qr-box {
+        padding: 6px;
+      }
+    }
+
+    /* ==========================================================================
+       7. QR MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(12, 10, 14, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--accent-soft);
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+    }
+
+    .qr-tab {
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .qr-tab.active {
+      background: var(--card-elevated);
+      color: var(--accent-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-display {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 236px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .qr-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 300;
+      background: #1C191C;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .site-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. PRINT STYLES
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .studio-bar, .cta-row, .quick-actions, .copy-btn, .flip-controls, .restore-pill, .modal-backdrop, .toast, .site-footer {
+        display: none !important;
+      }
+      .digital-card, .flip-face {
+        box-shadow: none !important;
+        border: 1px solid #CCC !important;
+      }
+      .bakc-body {
+        max-height: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STUDIO TOOLBAR (Sticky, Compact, Toggleable)
+       ======================================================================== -->
+  <header class="studio-bar" id="studioBar" aria-label="Design Studio Controls">
+    <div class="studio-group">
+      <span class="studio-file-badge" title="Active File">safari.html</span>
+      <span class="studio-label">Theme</span>
+      <button class="studio-pill active" data-set-theme="plum" type="button">
+        <span class="swatch" style="background:#4A1D38;"></span> Heritage Plum
+      </button>
+      <button class="studio-pill" data-set-theme="navy" type="button">
+        <span class="swatch" style="background:#0F2038;"></span> Navy &amp; Gold
+      </button>
+      <button class="studio-pill" data-set-theme="obsidian" type="button">
+        <span class="swatch" style="background:#141416;"></span> Obsidian
+      </button>
+    </div>
+
+    <div class="studio-divider"></div>
+
+    <div class="studio-group">
+      <button class="studio-pill active" data-set-view="mobile" type="button">Mobile Card</button>
+      <button class="studio-pill" data-set-view="flip" type="button">3D Flip Card</button>
+    </div>
+
+    <div class="studio-divider"></div>
+
+    <div class="studio-group">
+      <button class="studio-pill active" data-set-lang="bi" type="button">Bilingual</button>
+      <button class="studio-pill" data-set-lang="en" type="button">EN</button>
+      <button class="studio-pill kh" data-set-lang="kh" type="button">ខ្មែរ</button>
+    </div>
+
+    <div class="studio-group">
+      <button class="studio-btn" id="btnCleanView" type="button" title="Hide Studio Toolbar">Clean View</button>
+      <button class="studio-btn primary" id="btnExportHtml" type="button" title="Download standalone safari.html">Export safari.html</button>
+    </div>
+  </header>
+
+  <!-- Floating Restore Pill (visible when toolbar is hidden) -->
+  <button type="button" class="restore-pill" id="btnRestoreStudio" aria-label="Show Studio Toolbar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    Show Studio
+  </button>
+
+  <!-- ========================================================================
+       MAIN STAGE
+       ======================================================================== -->
+  <main class="stage">
+
+    <!-- VIEW 1: MOBILE DIGITAL CARD -->
+    <section class="digital-card-wrapper" id="viewMobile">
+      <article class="digital-card paper-grain">
+        <!-- Diagonal Ribbon Header -->
+        <div class="hero-ribbon">
+          <div class="hero-ribbon-left">LENG Sunsafari</div>
+          <div class="hero-ribbon-right">
+            <span class="lang-en-only">Attorney-at-Law | Partner</span>
+            <span class="lang-kh-only kh">មេធាវី | ដៃគូ</span>
+          </div>
+        </div>
+
+        <!-- Hero Identity -->
+        <div class="card-hero">
+          <!-- Legal Emblem SVG (Scales & L&A Monogram) -->
+          <div class="emblem-badge" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="24" y1="8" x2="24" y2="38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="12" y1="15" x2="36" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 15L8 25C8 27.2 9.8 29 12 29C14.2 29 16 27.2 16 25L12 15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M36 15L32 25C32 27.2 33.8 29 36 29C38.2 29 40 27.2 40 25L36 15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="16" y1="38" x2="32" y2="38" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="24" cy="8" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <h1 class="person-name">LENG Sunsafari</h1>
+          <p class="person-title lang-en-only">Attorney-at-Law &nbsp;|&nbsp; Partner</p>
+          <p class="person-title-kh kh lang-bi-sub">មេធាវី &nbsp;|&nbsp; ដៃគូ (Partner)</p>
+          <p class="person-title kh lang-kh-only" style="letter-spacing:0;text-transform:none;">មេធាវី &nbsp;|&nbsp; ដៃគូ</p>
+
+          <!-- Faithful Inline SVG Emblem (— ▲ —) -->
+          <div class="firm-emblem" aria-label="LENG & ASSOCIATES Law Office">
+            <svg viewBox="0 0 320 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LENG & ASSOCIATES Logo">
+              <text x="160" y="25" text-anchor="middle" fill="var(--accent-primary)" font-family="'Cinzel', Georgia, serif" font-size="18.5" font-weight="700" letter-spacing="1.4">LENG &amp; ASSOCIATES</text>
+              <line x1="22" y1="42" x2="144" y2="42" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" />
+              <polygon points="160,33 171,48 149,48" fill="var(--accent-primary)" />
+              <line x1="176" y1="42" x2="298" y2="42" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" />
+              <text x="160" y="63" text-anchor="middle" fill="var(--accent-primary)" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.8">LAW OFFICE</text>
+            </svg>
+            <div class="firm-kh-sub kh">ការិយាល័យមេធាវី ឡេង និងសហការី</div>
+          </div>
+        </div>
+
+        <!-- Quick Action Bar (5 actions) -->
+        <div class="quick-actions">
+          <a href="tel:+85512927960" class="qa-btn" aria-label="Call">
+            <span class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span class="qa-label lang-en-only">Call</span>
+            <span class="qa-label kh lang-kh-only">ទូរស័ព្ទ</span>
+          </a>
+          <a href="mailto:sunsafari_leng@yahoo.com" class="qa-btn" aria-label="Email">
+            <span class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <span class="qa-label lang-en-only">Email</span>
+            <span class="qa-label kh lang-kh-only">អ៊ីមែល</span>
+          </a>
+          <a href="https://www.lengandassociates.com" target="_blank" rel="noopener noreferrer" class="qa-btn" aria-label="Website">
+            <span class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </span>
+            <span class="qa-label lang-en-only">Website</span>
+            <span class="qa-label kh lang-kh-only">គេហទំព័រ</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=No.13,+St.294,+Sangkat+Tonle+Bassac,+Khan+Chamkamorn,+Phnom+Penh,+Cambodia" target="_blank" rel="noopener noreferrer" class="qa-btn" aria-label="Office Map">
+            <span class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="qa-label lang-en-only">Map</span>
+            <span class="qa-label kh lang-kh-only">ទីតាំង</span>
+          </a>
+          <button type="button" class="qa-btn" id="btnQaQr" aria-label="QR Code">
+            <span class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            </span>
+            <span class="qa-label">QR</span>
+          </button>
+        </div>
+
+        <!-- Primary Action Row -->
+        <div class="cta-row">
+          <button type="button" class="btn-primary-cta" id="btnSaveContact">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            <span class="lang-en-only">Save Contact (.vcf)</span>
+            <span class="kh lang-kh-only">រក្សាទុកទំនាក់ទំនង</span>
+          </button>
+          <button type="button" class="btn-icon-cta" id="btnShare" aria-label="Share card" title="Share">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          </button>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="section-block">
+          <div class="section-title">
+            <span class="lang-en-only">Contact Details</span>
+            <span class="kh lang-kh-only">ព័ត៌មានទំនាក់ទំនង</span>
+          </div>
+          <div class="contact-list">
+            <!-- Phone -->
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-info">
+                <div class="contact-label">
+                  <span class="lang-en-only">Mobile Phone</span>
+                  <span class="kh lang-kh-only">ទូរស័ព្ទ</span>
+                </div>
+                <a href="tel:+85512927960" class="contact-value">+855 (0) 12 927 960</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="+855 (0) 12 927 960" aria-label="Copy phone number">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+
+            <!-- Email (Sole Email Address) -->
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-info">
+                <div class="contact-label">
+                  <span class="lang-en-only">Email Address</span>
+                  <span class="kh lang-kh-only">អ៊ីមែល</span>
+                </div>
+                <a href="mailto:sunsafari_leng@yahoo.com" class="contact-value">sunsafari_leng@yahoo.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="sunsafari_leng@yahoo.com" aria-label="Copy email address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+
+            <!-- Website -->
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <div class="contact-info">
+                <div class="contact-label">
+                  <span class="lang-en-only">Website</span>
+                  <span class="kh lang-kh-only">គេហទំព័រ</span>
+                </div>
+                <a href="https://www.lengandassociates.com" target="_blank" rel="noopener noreferrer" class="contact-value">www.lengandassociates.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="www.lengandassociates.com" aria-label="Copy website">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Office Address -->
+        <div class="section-block">
+          <div class="section-title">
+            <span class="lang-en-only">Office Address</span>
+            <span class="kh lang-kh-only">អាសយដ្ឋានការិយាល័យ</span>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row" style="align-items:flex-start;">
+              <div class="contact-icon" style="margin-top:2px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-info">
+                <div class="contact-value lang-en-only">No.13, St.294, Group 5, Sangkat Tonle Bassac, Khan Chamkamorn, Phnom Penh</div>
+                <div class="contact-value-kh kh lang-bi-sub">ផ្ទះលេខ១៣ ផ្លូវលេខ២៩៤ ក្រុមទី៥ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ</div>
+                <div class="contact-value kh lang-kh-only">ផ្ទះលេខ១៣ ផ្លូវលេខ២៩៤ ក្រុមទី៥ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="No.13, St.294, Group 5, Sangkat Tonle Bassac, Khan Chamkamorn, Phnom Penh" aria-label="Copy address" title="Copy Address">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=No.13,+St.294,+Sangkat+Tonle+Bassac,+Khan+Chamkamorn,+Phnom+Penh,+Cambodia" target="_blank" rel="noopener noreferrer" class="map-link-bar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span class="lang-en-only">Open in Google Maps</span>
+              <span class="kh lang-kh-only">បើកក្នុង Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- BAKC Registration Credentials Accordion -->
+        <div class="section-block" style="padding-bottom:22px;">
+          <div class="bakc-card open" id="bakcAccordion">
+            <button type="button" class="bakc-header" id="bakcToggle" aria-expanded="true">
+              <span class="bakc-shield">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="bakc-header-text">
+                <div class="bakc-title">
+                  <span class="lang-en-only">BAKC Registered Law Office</span>
+                  <span class="kh lang-kh-only">វិញ្ញាបនបត្រចុះបញ្ជីការិយាល័យវិជ្ជាជីវៈមេធាវី</span>
+                </div>
+                <div class="bakc-subtitle">
+                  <span class="lang-en-only">The Bar Association of the Kingdom of Cambodia</span>
+                  <span class="kh lang-kh-only">គណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា</span>
+                </div>
+              </span>
+              <svg class="bakc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="bakc-body">
+              <div class="bakc-grid">
+                <div class="bakc-item">
+                  <div class="bakc-key">Registration No.</div>
+                  <div class="bakc-val">
+                    LO 001/18
+                    <button type="button" class="copy-btn" style="width:24px;height:24px;" data-copy="LO 001/18" aria-label="Copy Registration Number">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    </button>
+                  </div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">LO ០០១/១៨</div>
+                </div>
+                <div class="bakc-item">
+                  <div class="bakc-key">Certificate No.</div>
+                  <div class="bakc-val">381/BAKC-PO/26</div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">លេខ ៣៨១/គម-កវ/២៦</div>
+                </div>
+                <div class="bakc-item">
+                  <div class="bakc-key">Form</div>
+                  <div class="bakc-val">Law Office</div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">ការិយាល័យមេធាវី</div>
+                </div>
+                <div class="bakc-item">
+                  <div class="bakc-key">Established</div>
+                  <div class="bakc-val">3 January 2018</div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">៣-១-២០១៨</div>
+                </div>
+                <div class="bakc-item">
+                  <div class="bakc-key">Issued Date</div>
+                  <div class="bakc-val">1st December 2026</div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">ថ្ងៃទី១ ខែធ្នូ ឆ្នាំ២០២៦</div>
+                </div>
+                <div class="bakc-item">
+                  <div class="bakc-key">Valid Until</div>
+                  <div class="bakc-val">16th December 2028</div>
+                  <div class="kh" style="font-size:11px;color:var(--text-muted);">ថ្ងៃទី១៦ ខែធ្នូ ឆ្នាំ២០២៨</div>
+                </div>
+                <div class="bakc-item full">
+                  <div class="bakc-key">Certificate Title</div>
+                  <div class="bakc-val" style="flex-direction:column;align-items:flex-start;gap:2px;">
+                    <span>Certificate of Professional Office Registration</span>
+                    <span class="kh" style="font-weight:500;color:var(--text-muted);font-size:11.5px;">វិញ្ញាបនបត្រចុះបញ្ជីការិយាល័យវិជ្ជាជីវៈមេធាវី</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-bottom-bar"></div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: CLASSIC 3D FLIP CARD -->
+    <section class="flip-view-wrapper" id="viewFlip">
+      <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Click to flip business card">
+        <div class="flip-card" id="flipCard">
+          <!-- FRONT -->
+          <div class="flip-face paper-grain">
+            <div class="classic-ribbon">
+              <div class="classic-ribbon-left">LENG Sunsafari</div>
+              <div class="classic-ribbon-right">
+                <span class="lang-en-only">Attorney-at-Law | Partner</span>
+                <span class="lang-kh-only kh">មេធាវី | ដៃគូ</span>
+              </div>
+            </div>
+            <div class="classic-body">
+              <div style="text-align:center;">
+                <svg viewBox="0 0 320 68" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:255px;height:auto;">
+                  <text x="160" y="25" text-anchor="middle" fill="var(--accent-primary)" font-family="'Cinzel', Georgia, serif" font-size="18.5" font-weight="700" letter-spacing="1.4">LENG &amp; ASSOCIATES</text>
+                  <line x1="22" y1="42" x2="144" y2="42" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" />
+                  <polygon points="160,33 171,48 149,48" fill="var(--accent-primary)" />
+                  <line x1="176" y1="42" x2="298" y2="42" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" />
+                  <text x="160" y="63" text-anchor="middle" fill="var(--accent-primary)" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.8">LAW OFFICE</text>
+                </svg>
+                <div class="kh" style="font-size:11px;color:var(--text-muted);margin-top:4px;">ការិយាល័យមេធាវី ឡេង និងសហការី</div>
+              </div>
+              <div class="classic-contacts">
+                <div class="classic-contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>+855 (0) 12 927 960</span>
+                </div>
+                <div class="classic-contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>sunsafari_leng@yahoo.com</span>
+                </div>
+                <div class="classic-contact-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  <span>www.lengandassociates.com</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom-bar" style="height:12px;"></div>
+          </div>
+
+          <!-- BACK -->
+          <div class="flip-face flip-back paper-grain">
+            <div class="classic-back-content">
+              <div>
+                <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--accent-primary);">LENG &amp; ASSOCIATES</div>
+                <div class="kh" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">ការិយាល័យមេធាវី ឡេង និងសហការី</div>
+                <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-primary);margin-bottom:4px;">Office Address</div>
+                <div class="lang-en-only" style="font-size:12px;font-weight:600;color:var(--text-main);line-height:1.45;">No.13, St.294, Group 5, Sangkat Tonle Bassac, Khan Chamkamorn, Phnom Penh</div>
+                <div class="kh lang-bi-sub" style="font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.5;">ផ្ទះលេខ១៣ ផ្លូវលេខ២៩៤ ក្រុមទី៥ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ</div>
+                <div class="kh lang-kh-only" style="font-size:11.5px;font-weight:600;color:var(--text-main);line-height:1.55;">ផ្ទះលេខ១៣ ផ្លូវលេខ២៩៤ ក្រុមទី៥ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ</div>
+
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--divider);font-size:11px;color:var(--text-muted);line-height:1.55;">
+                  <strong style="color:var(--text-main);">BAKC Reg. No.:</strong> LO 001/18 &nbsp;|&nbsp; <strong style="color:var(--text-main);">Cert. No.:</strong> 381/BAKC-PO/26<br />
+                  <strong style="color:var(--text-main);">Est.:</strong> 3-1-2018 &nbsp;|&nbsp; <strong style="color:var(--text-main);">Valid until:</strong> 16 Dec 2028
+                </div>
+              </div>
+              <div class="classic-qr-box">
+                <div id="classicBackQr"></div>
+                <div class="classic-qr-caption">Scan to Save Contact</div>
+              </div>
+            </div>
+            <div class="card-bottom-bar" style="height:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-controls">
+        <button type="button" class="btn-primary-cta" id="btnFlipCard" style="flex:none;padding:11px 22px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          Flip Card
+        </button>
+        <button type="button" class="studio-btn" id="btnFlipSave" style="padding:11px 18px;">Save Contact (.vcf)</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      &copy; LENG &amp; ASSOCIATES &middot; Phnom Penh, Cambodia
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       QR CODE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="qrModalTitle">QR Code</h2>
+        <button type="button" class="modal-close" id="btnCloseQr" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="qr-tabs">
+        <button type="button" class="qr-tab active" data-qr-type="vcard">Contact</button>
+        <button type="button" class="qr-tab" data-qr-type="website">Website</button>
+        <button type="button" class="qr-tab" data-qr-type="map">Office Map</button>
+      </div>
+      <div class="qr-display" id="qrModalContainer"></div>
+      <p class="qr-caption" id="qrCaption">Scan with your phone camera to save LENG Sunsafari directly to Contacts.</p>
+      <button type="button" class="btn-primary-cta" id="btnDownloadQr" style="width:100%;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download QR PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      const VCARD_FULL = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:LENG Sunsafari',
+        'N:LENG;Sunsafari;;;',
+        'ORG:LENG & ASSOCIATES (Law Office)',
+        'TITLE:Attorney-at-Law | Partner',
+        'TEL;TYPE=CELL,VOICE:+85512927960',
+        'EMAIL;TYPE=INTERNET,PREF:sunsafari_leng@yahoo.com',
+        'URL:https://www.lengandassociates.com',
+        'ADR;TYPE=WORK:;;No.13, St.294, Group 5, Sangkat Tonle Bassac;Khan Chamkamorn;Phnom Penh;;Cambodia',
+        'NOTE:BAKC Reg No: LO 001/18 | Cert: 381/BAKC-PO/26 | Est: 3-1-2018 | Issued: 1 Dec 2026 | Valid until: 16 Dec 2028',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const QR_PAYLOADS = {
+        vcard: {
+          text: [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'FN:LENG Sunsafari',
+            'N:LENG;Sunsafari;;;',
+            'ORG:LENG & ASSOCIATES',
+            'TITLE:Attorney-at-Law | Partner',
+            'TEL:+85512927960',
+            'EMAIL:sunsafari_leng@yahoo.com',
+            'URL:https://www.lengandassociates.com',
+            'END:VCARD'
+          ].join('\n'),
+          caption: 'Scan with your phone camera to save LENG Sunsafari directly to Contacts.',
+          label: 'LENG Sunsafari — Contact vCard'
+        },
+        website: {
+          text: 'https://www.lengandassociates.com',
+          caption: 'Scan to visit www.lengandassociates.com',
+          label: 'www.lengandassociates.com'
+        },
+        map: {
+          text: 'https://www.google.com/maps/search/?api=1&query=No.13,+St.294,+Sangkat+Tonle+Bassac,+Khan+Chamkamorn,+Phnom+Penh,+Cambodia',
+          caption: 'Scan to open LENG & ASSOCIATES office location in Google Maps.',
+          label: 'LENG & ASSOCIATES — Phnom Penh'
+        }
+      };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      // Copy to clipboard with fallback
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied: ' + (text.length > 36 ? text.slice(0, 34) + '...' : text));
+        } catch (e) {
+          showToast('Unable to copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyText(btn.getAttribute('data-copy'));
+        });
+      });
+
+      // Download vCard (.vcf)
+      function downloadVCard() {
+        const blob = new Blob([VCARD_FULL], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'LENG_Sunsafari.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Saved LENG_Sunsafari.vcf');
+      }
+
+      document.getElementById('btnSaveContact').addEventListener('click', downloadVCard);
+      document.getElementById('btnFlipSave').addEventListener('click', downloadVCard);
+
+      // Share Button
+      document.getElementById('btnShare').addEventListener('click', () => {
+        const shareText = 'LENG Sunsafari — Attorney-at-Law | Partner\nLENG & ASSOCIATES\nTel: +855 (0) 12 927 960\nEmail: sunsafari_leng@yahoo.com\nWeb: https://www.lengandassociates.com';
+        if (navigator.share) {
+          navigator.share({
+            title: 'LENG Sunsafari | LENG & ASSOCIATES',
+            text: shareText,
+            url: 'https://www.lengandassociates.com'
+          }).catch(() => {});
+        } else {
+          copyText(shareText);
+        }
+      });
+
+      // Theme Switcher
+      const htmlEl = document.documentElement;
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = btn.getAttribute('data-set-theme');
+          htmlEl.setAttribute('data-theme', theme);
+          document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Language Switcher
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-set-lang');
+          htmlEl.setAttribute('data-lang', lang);
+          document.querySelectorAll('[data-set-lang]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // View Mode Switcher
+      const viewMobile = document.getElementById('viewMobile');
+      const viewFlip = document.getElementById('viewFlip');
+      document.querySelectorAll('[data-set-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const view = btn.getAttribute('data-set-view');
+          document.querySelectorAll('[data-set-view]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (view === 'mobile') {
+            viewMobile.style.display = 'flex';
+            viewFlip.style.display = 'none';
+          } else {
+            viewMobile.style.display = 'none';
+            viewFlip.style.display = 'flex';
+            renderQrInto('classicBackQr', QR_PAYLOADS.vcard.text, 112);
+          }
+        });
+      });
+
+      // 3D Flip Card Toggle
+      const flipCard = document.getElementById('flipCard');
+      const toggleFlip = () => flipCard.classList.toggle('is-flipped');
+      document.getElementById('flipScene').addEventListener('click', toggleFlip);
+      document.getElementById('flipScene').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+      document.getElementById('btnFlipCard').addEventListener('click', toggleFlip);
+
+      // BAKC Accordion
+      const bakcAccordion = document.getElementById('bakcAccordion');
+      const bakcToggle = document.getElementById('bakcToggle');
+      bakcToggle.addEventListener('click', () => {
+        const isOpen = bakcAccordion.classList.toggle('open');
+        bakcToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Clean View Toggle
+      const studioBar = document.getElementById('studioBar');
+      document.getElementById('btnCleanView').addEventListener('click', () => {
+        studioBar.classList.add('hidden');
+        document.body.classList.add('clean-view');
+      });
+      document.getElementById('btnRestoreStudio').addEventListener('click', () => {
+        studioBar.classList.remove('hidden');
+        document.body.classList.remove('clean-view');
+      });
+
+      // QR Code Rendering Helper
+      function renderQrInto(containerId, text, size) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(container, {
+            text: text,
+            width: size,
+            height: size,
+            colorDark: '#1E1A1D',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          container.innerHTML = '<div style="font-size:12px;color:#555;text-align:center;padding:12px;">QR library unavailable offline.<br/>Use Save Contact (.vcf)</div>';
+        }
+      }
+
+      // QR Modal
+      const qrModal = document.getElementById('qrModal');
+      const qrCaption = document.getElementById('qrCaption');
+      let currentQrType = 'vcard';
+
+      function openQrModal() {
+        qrModal.classList.add('open');
+        renderQrInto('qrModalContainer', QR_PAYLOADS[currentQrType].text, 196);
+        qrCaption.textContent = QR_PAYLOADS[currentQrType].caption;
+      }
+
+      document.getElementById('btnQaQr').addEventListener('click', openQrModal);
+      document.getElementById('btnCloseQr').addEventListener('click', () => qrModal.classList.remove('open'));
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) qrModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.qr-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentQrType = tab.getAttribute('data-qr-type');
+          document.querySelectorAll('.qr-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderQrInto('qrModalContainer', QR_PAYLOADS[currentQrType].text, 196);
+          qrCaption.textContent = QR_PAYLOADS[currentQrType].caption;
+        });
+      });
+
+      // Download crisp PNG with white padding and label
+      document.getElementById('btnDownloadQr').addEventListener('click', () => {
+        const container = document.getElementById('qrModalContainer');
+        const qrCanvas = container.querySelector('canvas');
+        const qrImg = container.querySelector('img');
+        const source = qrCanvas || qrImg;
+        if (!source) {
+          showToast('QR code not ready yet');
+          return;
+        }
+        const outCanvas = document.createElement('canvas');
+        const pad = 40;
+        const size = 480;
+        outCanvas.width = size + pad * 2;
+        outCanvas.height = size + pad * 2 + 54;
+        const ctx = outCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(source, pad, pad, size, size);
+        ctx.fillStyle = '#241C21';
+        ctx.font = '600 22px Inter, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(QR_PAYLOADS[currentQrType].label, outCanvas.width / 2, size + pad + 34);
+
+        const a = document.createElement('a');
+        a.href = outCanvas.toDataURL('image/png');
+        a.download = 'LENG-Sunsafari-QR-' + currentQrType + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloaded QR PNG');
+      });
+
+      // Export Standalone safari.html (removes studio toolbar, locks current theme, view & lang)
+      document.getElementById('btnExportHtml').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        const clonedBar = clone.querySelector('#studioBar');
+        if (clonedBar) clonedBar.remove();
+        const clonedRestore = clone.querySelector('#btnRestoreStudio');
+        if (clonedRestore) clonedRestore.remove();
+        const exportHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([exportHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'safari.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Exported safari.html');
+      });
+    })();
+  </script>
+</body>
+</html>
