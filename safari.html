@@ -17,7 +17,7 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME DEFINITIONS
+1. DESIGN TOKENS & THEME DEFINITIONS
        ========================================================================== */
     :root {
       --font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
@@ -107,7 +107,7 @@
     }
 
     /* ==========================================================================
-       2. RESET & BASE STYLES
+2. RESET & BASE STYLES
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -163,7 +163,7 @@
     [data-lang="en"] .lang-bi-sub { display: none !important; }
 
     /* ==========================================================================
-       3. STUDIO TOOLBAR (Compact, Sticky, Toggleable)
+3. STUDIO TOOLBAR (Compact, Sticky, Toggleable)
        ========================================================================== */
     .studio-bar {
       position: sticky;
@@ -317,7 +317,7 @@
     }
 
     /* ==========================================================================
-       4. MAIN STAGE & SUBTLE PAPER GRAIN
+4. MAIN STAGE & SUBTLE PAPER GRAIN
        ========================================================================== */
     .stage {
       width: 100%;
@@ -345,7 +345,7 @@
     }
 
     /* ==========================================================================
-       5. VIEW 1: MOBILE DIGITAL CARD
+5. VIEW 1: MOBILE DIGITAL CARD
        ========================================================================== */
     .digital-card-wrapper {
       width: 100%;
@@ -816,7 +816,7 @@
     }
 
     /* ==========================================================================
-       6. VIEW 2: CLASSIC 3D FLIP CARD (3.5 : 2 Ratio)
+6. VIEW 2: CLASSIC 3D FLIP CARD (3.5 : 2 Ratio)
        ========================================================================== */
     .flip-view-wrapper {
       display: none;
@@ -997,7 +997,7 @@
     }
 
     /* ==========================================================================
-       7. QR MODAL & TOAST
+7. QR MODAL & TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1141,7 +1141,7 @@
     }
 
     /* ==========================================================================
-       8. PRINT STYLES
+8. PRINT STYLES
        ========================================================================== */
     @media print {
       body {
@@ -1240,7 +1240,7 @@
 
           <h1 class="person-name">LENG Sunsafari</h1>
           <p class="person-title lang-en-only">Attorney-at-Law</p>
-          ​<p class="person-title kh lang-kh-only" style="letter-spacing:0;text-transform:none;">មេធាវី</p>
+          <p class="person-title kh lang-kh-only" style="letter-spacing:0;text-transform:none;">មេធាវី</p>
 
           <!-- Faithful Inline SVG Emblem (— ▲ —) -->
           <div class="firm-emblem" aria-label="LENG & ASSOCIATES Law Office">
@@ -1742,24 +1742,32 @@
       });
       document.getElementById('btnFlipCard').addEventListener('click', toggleFlip);
 
-      // BAKC Accordion
+      // BAKC Accordion (null-safe while HTML block is commented out)
       const bakcAccordion = document.getElementById('bakcAccordion');
       const bakcToggle = document.getElementById('bakcToggle');
-      bakcToggle.addEventListener('click', () => {
-        const isOpen = bakcAccordion.classList.toggle('open');
-        bakcToggle.setAttribute('aria-expanded', String(isOpen));
-      });
+      if (bakcAccordion && bakcToggle) {
+        bakcToggle.addEventListener('click', () => {
+          const isOpen = bakcAccordion.classList.toggle('open');
+          bakcToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
 
-      // Clean View Toggle
+      // Clean View Toggle (null-safe for exported standalone safari.html)
       const studioBar = document.getElementById('studioBar');
-      document.getElementById('btnCleanView').addEventListener('click', () => {
-        studioBar.classList.add('hidden');
-        document.body.classList.add('clean-view');
-      });
-      document.getElementById('btnRestoreStudio').addEventListener('click', () => {
-        studioBar.classList.remove('hidden');
-        document.body.classList.remove('clean-view');
-      });
+      const btnCleanView = document.getElementById('btnCleanView');
+      const btnRestoreStudio = document.getElementById('btnRestoreStudio');
+      if (studioBar && btnCleanView) {
+        btnCleanView.addEventListener('click', () => {
+          studioBar.classList.add('hidden');
+          document.body.classList.add('clean-view');
+        });
+      }
+      if (studioBar && btnRestoreStudio) {
+        btnRestoreStudio.addEventListener('click', () => {
+          studioBar.classList.remove('hidden');
+          document.body.classList.remove('clean-view');
+        });
+      }
 
       // QR Code Rendering Helper
       function renderQrInto(containerId, text, size) {
@@ -1842,24 +1850,27 @@
       });
 
       // Export Standalone safari.html (removes studio toolbar, locks current theme, view & lang)
-      document.getElementById('btnExportHtml').addEventListener('click', () => {
-        const clone = document.documentElement.cloneNode(true);
-        const clonedBar = clone.querySelector('#studioBar');
-        if (clonedBar) clonedBar.remove();
-        const clonedRestore = clone.querySelector('#btnRestoreStudio');
-        if (clonedRestore) clonedRestore.remove();
-        const exportHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([exportHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'safari.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Exported safari.html');
-      });
+      const btnExportHtml = document.getElementById('btnExportHtml');
+      if (btnExportHtml) {
+        btnExportHtml.addEventListener('click', () => {
+          const clone = document.documentElement.cloneNode(true);
+          const clonedBar = clone.querySelector('#studioBar');
+          if (clonedBar) clonedBar.remove();
+          const clonedRestore = clone.querySelector('#btnRestoreStudio');
+          if (clonedRestore) clonedRestore.remove();
+          const exportHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([exportHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'safari.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Exported safari.html');
+        });
+      }
     })();
   </script>
 </body>
